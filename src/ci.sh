@@ -301,7 +301,7 @@ run_ci_project() {
       fi
       ;;
     'tsc-playwright')
-      if ! tsc --project ./tests/e2e/tsconfig.json; then
+      if ! npx tsc --project ./tests/e2e/tsconfig.json; then
         is_error=1
       fi
       ;;

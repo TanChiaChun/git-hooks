@@ -300,6 +300,11 @@ run_ci_project() {
         is_error=1
       fi
       ;;
+    'tsc-playwright')
+      if ! tsc --project ./tests/e2e/tsconfig.json; then
+        is_error=1
+      fi
+      ;;
     'prettier')
       config_path="$(update_path 'config/.prettierrc.json')"
       if ! npx prettier --check --config "$config_path" ./src; then
@@ -476,6 +481,9 @@ run_ci_vue_vitest_coverage() {
 
 run_ci_vue_tsc() {
   run_ci_project 'vue-tsc'
+  if [[ -f './tests/e2e/tsconfig.json' ]]; then
+    run_ci_project 'tsc-playwright'
+  fi
 }
 
 set_git_hooks_working_dir() {

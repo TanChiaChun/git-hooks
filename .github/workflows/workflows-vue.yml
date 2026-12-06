@@ -33,7 +33,7 @@ jobs:
       - name: Get Bash version
         run: bash --version
 
-      - name: Run vue-tsc
+      - name: Run TypeScript
         shell: bash
         run: |
           source './git-hooks/src/ci.sh'

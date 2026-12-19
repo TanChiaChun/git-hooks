@@ -285,10 +285,11 @@ run_ci_project() {
           --cov-branch
         )
       fi
+      local exit_code=0
       env "$name_value" \
         uv run \
-        pytest --config-file="$config_path" --rootdir=. "${coverage_args[@]}"
-      local exit_code=$?
+        pytest --config-file="$config_path" --rootdir=. \
+        "${coverage_args[@]}" || exit_code=$?
       if ((exit_code == 5)); then
         echo 'No tests were collected'
         return

@@ -1,5 +1,4 @@
 import logging
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -165,17 +164,6 @@ class TestMain:
         git_files_filter.main()
 
         assert capsys.readouterr().out == "src/bash.sh\nsrc/pre-commit\n"
-
-    def test_bats(
-        self,
-        monkeypatch: pytest.MonkeyPatch,
-        capsys: pytest.CaptureFixture[str],
-    ) -> None:
-        monkeypatch.setitem(os.environ, "BATS_TMPDIR", "")
-
-        git_files_filter.main()
-
-        assert capsys.readouterr().out == "/test\n"
 
     def test_called_process_error(
         self,

@@ -276,18 +276,20 @@ run_ci_project() {
       name_value="$(get_first_env_var './.env' 'PYTHONPATH')"
       local config_path
       config_path="$(update_path 'config/pytest.toml')"
+      local -a coverage_args=()
       if [[ "$choice" == 'pytest_coverage' ]]; then
-        env "$name_value" \
-          uv run \
-          pytest --config-file="$config_path" --rootdir=. \
-          --cov="$(get_pythonpath_value)" --cov-report=term \
-          --cov-report=html --cov-branch
-      else
-        env "$name_value" \
-          uv run \
-          pytest --config-file="$config_path" --rootdir=.
+        coverage_args=(
+          --cov="$(get_pythonpath_value)"
+          --cov-report=term
+          --cov-report=html
+          --cov-branch
+        )
       fi
-      local exit_code=$?
+      local exit_code=0
+      env "$name_value" \
+        uv run \
+        pytest --config-file="$config_path" --rootdir=. \
+        "${coverage_args[@]}" || exit_code=$?
       if ((exit_code == 5)); then
         echo 'No tests were collected'
         return

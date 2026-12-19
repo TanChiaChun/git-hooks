@@ -28,7 +28,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-    uses: TanChiaChun/git-hooks/.github/workflows/workflows-python.yml@main
+    uses: $/.github/workflows/workflows-python.yml
     with:
       os: ${{ matrix.os }}
       submodules: false
@@ -37,7 +37,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-    uses: TanChiaChun/git-hooks/.github/workflows/workflows-bash.yml@main
+    uses: $/.github/workflows/workflows-bash.yml
     with:
       os: ${{ matrix.os }}
       submodules: false
@@ -46,7 +46,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-    uses: TanChiaChun/git-hooks/.github/workflows/workflows-markdown.yml@main
+    uses: $/.github/workflows/workflows-markdown.yml
     with:
       os: ${{ matrix.os }}
       submodules: false

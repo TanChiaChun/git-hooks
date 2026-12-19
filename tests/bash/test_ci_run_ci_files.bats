@@ -82,6 +82,16 @@ teardown() {
   [ "$status" -ne 0 ]
 }
 
+@test "git_files_filter_fail()" {
+  python() {
+    return 1
+  }
+
+  run run_ci_files 'black'
+  [ "$status" -eq 1 ]
+  [ "$output" == 'black failed to get Git files' ]
+}
+
 @test "invalid_choice()" {
   run run_ci_files 'invalid'
   [ "$status" -eq 1 ]

@@ -122,9 +122,11 @@ run_ci_files() {
   local script_path
   script_path="$(update_path 'src/git_files_filter.py')"
   local files_raw
-  files_raw="$(python "$script_path" "$language")"
+  if ! files_raw="$(python "$script_path" "$language")"; then
+    echo "$choice failed to get Git files"
+    return 1
+  fi
   mapfile -t files <<<"${files_raw//$'\r'/}"
-
   if [[ -z "${files[*]}" ]]; then
     echo "$choice no files"
     return

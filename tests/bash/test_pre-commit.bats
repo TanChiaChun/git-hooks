@@ -3,7 +3,7 @@ setup() {
 }
 
 @test "reject_commit_main_branch_git_error()" {
-  # shellcheck disable=SC2329
+  # shellcheck disable=SC2317,SC2329
   get_git_branch() {
     return 1
   }

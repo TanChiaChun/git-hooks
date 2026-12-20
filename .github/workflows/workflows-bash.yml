@@ -35,7 +35,7 @@ jobs:
           brew install shellcheck
       - name: Install ShellCheck (Windows)
         if: ${{ inputs.os == 'windows-latest' }}
-        run: winget install --id koalaman.shellcheck
+        run: winget install --id koalaman.shellcheck --accept-source-agreements
       - name: Get ShellCheck version
         run: shellcheck --version
 

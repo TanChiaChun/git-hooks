@@ -5,7 +5,11 @@ get_git_branch() {
 }
 
 reject_commit_main_branch() {
-  local current_branch="$1"
+  local current_branch
+  if ! current_branch="$(get_git_branch)"; then
+    echo 'Cannot read current Git branch.'
+    exit 1
+  fi
 
   if [[ "$current_branch" == 'main' ]]; then
     echo 'Cannot commit to main branch.'
@@ -43,7 +47,7 @@ main() {
   source_bashrc
   source_ci_sh
 
-  reject_commit_main_branch "$(get_git_branch)"
+  reject_commit_main_branch
 
   run_ci_vue
   run_ci_python

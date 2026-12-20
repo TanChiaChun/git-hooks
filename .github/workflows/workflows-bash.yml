@@ -35,7 +35,12 @@ jobs:
           brew install shellcheck
       - name: Install ShellCheck (Windows)
         if: ${{ inputs.os == 'windows-latest' }}
-        run: choco install shellcheck
+        run: winget install --id koalaman.shellcheck --accept-source-agreements
+      - name: Add Winget Links directory to GitHub Path (Windows)
+        if: ${{ inputs.os == 'windows-latest' }}
+        run: >
+          "$env:LOCALAPPDATA/Microsoft/WinGet/Links"
+          | Out-File -FilePath $env:GITHUB_PATH -Append
       - name: Get ShellCheck version
         run: shellcheck --version
 

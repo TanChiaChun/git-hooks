@@ -6,7 +6,7 @@ get_env_value() {
   if [[ "$env_line" =~ .+'='.+ ]]; then
     echo "${env_line#*=}"
   else
-    echo 'Invalid env line'
+    echo 'Invalid env line' >&2
     return 1
   fi
 

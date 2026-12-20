@@ -23,21 +23,24 @@ teardown() {
 
 @test "fail_invalid_env()" {
   echo '' >"$env_file"
-  run get_pythonpath_value
+  run --separate-stderr get_pythonpath_value
   [ "$status" -eq 1 ]
-  [ "$output" == 'Invalid env line' ]
+  [ "$output" == '' ]
+  [ "$stderr" == 'Invalid env line' ]
 }
 
 @test "fail_multi_unix()" {
   echo 'PYTHONPATH=./src/:./dir' >"$env_file"
-  run get_pythonpath_value
+  run --separate-stderr get_pythonpath_value
   [ "$status" -eq 1 ]
-  [ "$output" == 'Multiple PYTHONPATH directories not supported for isort' ]
+  [ "$output" == '' ]
+  [ "$stderr" == 'Multiple PYTHONPATH directories not supported for isort' ]
 }
 
 @test "fail_multi_windows()" {
   echo 'PYTHONPATH=./src/;./dir' >"$env_file"
-  run get_pythonpath_value
+  run --separate-stderr get_pythonpath_value
   [ "$status" -eq 1 ]
-  [ "$output" == 'Multiple PYTHONPATH directories not supported for isort' ]
+  [ "$output" == '' ]
+  [ "$stderr" == 'Multiple PYTHONPATH directories not supported for isort' ]
 }

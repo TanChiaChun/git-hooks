@@ -18,7 +18,7 @@ source_helper_sh() {
   local sh_path="$current_script_dir/helper.sh"
 
   if [[ ! -f "$sh_path" ]]; then
-    echo "$sh_path not found"
+    echo "$sh_path not found" >&2
     return 1
   fi
 

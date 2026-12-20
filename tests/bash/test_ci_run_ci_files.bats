@@ -91,13 +91,15 @@ teardown() {
     return 1
   }
 
-  run run_ci_files 'black'
+  run --separate-stderr run_ci_files 'black'
   [ "$status" -eq 1 ]
-  [ "$output" == 'black failed to get Git files' ]
+  [ "$output" == '' ]
+  [ "$stderr" == 'black failed to get Git files' ]
 }
 
 @test "invalid_choice()" {
-  run run_ci_files 'invalid'
+  run --separate-stderr run_ci_files 'invalid'
   [ "$status" -eq 1 ]
-  [ "$output" == 'Invalid CI choice' ]
+  [ "$output" == '' ]
+  [ "$stderr" == 'Invalid CI choice' ]
 }

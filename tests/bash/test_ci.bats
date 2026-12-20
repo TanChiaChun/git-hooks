@@ -46,10 +46,11 @@ EOF
 
 @test "set_git_hooks_working_dir_fail()" {
   cd "$BATS_TMPDIR"
-  run set_git_hooks_working_dir
+  run --separate-stderr set_git_hooks_working_dir
   cd "$OLDPWD"
   [ "$status" -eq 1 ]
-  [ "$output" == 'Unsupported git-hooks working directory' ]
+  [ "$output" == '' ]
+  [ "$stderr" == 'Unsupported git-hooks working directory' ]
 }
 
 @test "source_sh_script_dir()" {
@@ -58,9 +59,10 @@ EOF
 }
 
 @test "source_sh_script_dir_not_found()" {
-  run source_sh_script_dir 'invalid.sh'
+  run --separate-stderr source_sh_script_dir 'invalid.sh'
   [ "$status" -eq 1 ]
-  [[ "$output" == *" not found" ]]
+  [ "$output" == '' ]
+  [[ "$stderr" == *" not found" ]]
 }
 
 @test "update_path()" {
@@ -80,13 +82,15 @@ EOF
 }
 
 @test "update_path_fail_dot()" {
-  run update_path './path'
+  run --separate-stderr update_path './path'
   [ "$status" -eq 1 ]
-  [ "$output" == 'Path should not start with . or /' ]
+  [ "$output" == '' ]
+  [ "$stderr" == 'Path should not start with . or /' ]
 }
 
 @test "update_path_fail_slash()" {
-  run update_path '/path'
+  run --separate-stderr update_path '/path'
   [ "$status" -eq 1 ]
-  [ "$output" == 'Path should not start with . or /' ]
+  [ "$output" == '' ]
+  [ "$stderr" == 'Path should not start with . or /' ]
 }

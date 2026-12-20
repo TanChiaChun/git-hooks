@@ -9,21 +9,24 @@ setup() {
 }
 
 @test "get_env_value_no_equal()" {
-  run get_env_value 'PYTHONPATH./src/'
+  run --separate-stderr get_env_value 'PYTHONPATH./src/'
   [ "$status" -eq 1 ]
-  [ "$output" == 'Invalid env line' ]
+  [ "$output" == '' ]
+  [ "$stderr" == 'Invalid env line' ]
 }
 
 @test "get_env_value_no_key()" {
-  run get_env_value '=./src/'
+  run --separate-stderr get_env_value '=./src/'
   [ "$status" -eq 1 ]
-  [ "$output" == 'Invalid env line' ]
+  [ "$output" == '' ]
+  [ "$stderr" == 'Invalid env line' ]
 }
 
 @test "get_env_value_no_value()" {
-  run get_env_value 'PYTHONPATH='
+  run --separate-stderr get_env_value 'PYTHONPATH='
   [ "$status" -eq 1 ]
-  [ "$output" == 'Invalid env line' ]
+  [ "$output" == '' ]
+  [ "$stderr" == 'Invalid env line' ]
 }
 
 @test "get_first_env_var()" {

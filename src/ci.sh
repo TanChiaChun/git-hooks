@@ -13,12 +13,11 @@ get_pythonpath_value() {
   env_line="$(get_first_env_var './.env' 'PYTHONPATH')"
   local env_value
   if ! env_value="$(get_env_value "$env_line")"; then
-    echo 'Invalid env line'
     return 1
   fi
 
   if [[ ("$env_value" == *':'*) || ("$env_value" == *';'*) ]]; then
-    echo 'Multiple PYTHONPATH directories not supported for isort'
+    echo 'Multiple PYTHONPATH directories not supported for isort' >&2
     return 1
   fi
 
@@ -81,7 +80,7 @@ run_ci_dir() {
       fi
       ;;
     *)
-      echo 'Invalid CI choice'
+      echo 'Invalid CI choice' >&2
       return 1
       ;;
   esac
@@ -114,7 +113,7 @@ run_ci_files() {
       local language='PYTHON_TEST'
       ;;
     *)
-      echo 'Invalid CI choice'
+      echo 'Invalid CI choice' >&2
       return 1
       ;;
   esac
@@ -123,7 +122,7 @@ run_ci_files() {
   script_path="$(update_path 'src/git_files_filter.py')"
   local files_raw
   if ! files_raw="$(python "$script_path" "$language")"; then
-    echo "$choice failed to get Git files"
+    echo "$choice failed to get Git files" >&2
     return 1
   fi
   mapfile -t files <<<"${files_raw//$'\r'/}"
@@ -350,7 +349,7 @@ run_ci_project() {
       fi
       ;;
     *)
-      echo 'Invalid CI choice'
+      echo 'Invalid CI choice' >&2
       return 1
       ;;
   esac
@@ -402,7 +401,7 @@ run_ci_python() {
     run_ci_python_pytest
   else
     if (has_python_files); then
-      echo 'python files found, but venv not created'
+      echo 'python files found, but venv not created' >&2
       return 1
     else
       echo 'python no files'
@@ -459,7 +458,7 @@ run_ci_vue() {
       run_ci_vue_eslint
       run_ci_vue_vitest
     else
-      echo 'tsconfig.json found, but node_modules is missing'
+      echo 'tsconfig.json found, but node_modules is missing' >&2
       return 1
     fi
   else
@@ -504,7 +503,7 @@ set_git_hooks_working_dir() {
   elif [[ -d './git-hooks' ]]; then
     git_hooks_working_dir="$PWD/git-hooks"
   else
-    echo 'Unsupported git-hooks working directory'
+    echo 'Unsupported git-hooks working directory' >&2
     return 1
   fi
 
@@ -521,7 +520,7 @@ source_sh_script_dir() {
   local sh_path="$current_script_dir/$filename"
 
   if [[ ! -f "$sh_path" ]]; then
-    echo "$sh_path not found"
+    echo "$sh_path not found" >&2
     return 1
   fi
 
@@ -533,7 +532,7 @@ update_path() {
   local filepath="$1"
 
   if [[ ("$filepath" == '.'*) || ("$filepath" == '/'*) ]]; then
-    echo 'Path should not start with . or /'
+    echo 'Path should not start with . or /' >&2
     exit 1
   fi
 

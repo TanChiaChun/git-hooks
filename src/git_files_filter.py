@@ -2,7 +2,6 @@
 
 import argparse
 import logging
-import os
 import subprocess
 import sys
 from enum import Enum, auto
@@ -132,10 +131,6 @@ def is_bash_file(file: Path) -> bool:
 
 def main() -> None:
     """Main function."""
-    if "BATS_TMPDIR" in os.environ:
-        print(f"{os.environ['BATS_TMPDIR']}/test")
-        return
-
     logging.basicConfig()
 
     parser = argparse.ArgumentParser()

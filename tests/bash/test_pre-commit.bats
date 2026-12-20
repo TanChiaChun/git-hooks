@@ -3,7 +3,11 @@ setup() {
 }
 
 @test "reject_commit_main_branch()" {
-  run reject_commit_main_branch 'main'
+  get_git_branch() {
+    echo 'main'
+  }
+
+  run reject_commit_main_branch
   [ "$status" -eq 1 ]
   [ "$output" == 'Cannot commit to main branch.' ]
 }

@@ -8,9 +8,10 @@ setup() {
     return 1
   }
 
-  run reject_commit_main_branch
+  run --separate-stderr reject_commit_main_branch
   [ "$status" -eq 1 ]
-  [ "$output" == 'Cannot read current Git branch.' ]
+  [ "$output" == '' ]
+  [ "$stderr" == 'Cannot read current Git branch.' ]
 }
 
 @test "reject_commit_main_branch_reject_main()" {
@@ -18,7 +19,8 @@ setup() {
     echo 'main'
   }
 
-  run reject_commit_main_branch
+  run --separate-stderr reject_commit_main_branch
   [ "$status" -eq 1 ]
-  [ "$output" == 'Cannot commit to main branch.' ]
+  [ "$output" == '' ]
+  [ "$stderr" == 'Cannot commit to main branch.' ]
 }

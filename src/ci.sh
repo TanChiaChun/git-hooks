@@ -533,7 +533,7 @@ update_path() {
 
   if [[ ("$filepath" == '.'*) || ("$filepath" == '/'*) ]]; then
     echo 'Path should not start with . or /' >&2
-    exit 1
+    return 1
   fi
 
   local dir="$git_hooks_working_dir"

@@ -8,12 +8,12 @@ reject_commit_main_branch() {
   local current_branch
   if ! current_branch="$(get_git_branch)"; then
     echo 'Cannot read current Git branch.' >&2
-    exit 1
+    return 1
   fi
 
   if [[ "$current_branch" == 'main' ]]; then
     echo 'Cannot commit to main branch.' >&2
-    exit 1
+    return 1
   fi
 }
 
@@ -33,7 +33,7 @@ source_ci_sh() {
 
   if [[ ! -f "$sh_path" ]]; then
     echo "$sh_path not found" >&2
-    exit 1
+    return 1
   fi
 
   # shellcheck source=/dev/null

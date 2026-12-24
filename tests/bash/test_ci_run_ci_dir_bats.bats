@@ -32,7 +32,6 @@ EOF
   cp "$BATS_TEST_DIRNAME/sample_bash/bats_pass.sample" \
     './tests/bash/test_ci.bats'
   run run_ci_dir 'bats'
-  rm -r './tests'
   [ "$status" -eq 0 ]
 }
 
@@ -42,6 +41,5 @@ EOF
   cp "$BATS_TEST_DIRNAME/sample_bash/bats_fail.sample" \
     './tests/bash/test_ci.bats'
   run run_ci_dir 'bats'
-  rm -r './tests'
   [ "$status" -ne 0 ]
 }

@@ -559,9 +559,6 @@ main() {
   if ! source_sh_script_dir 'helper.sh'; then
     return 1
   fi
-  if ! source_sh_script_dir 'py.sh'; then
-    return 1
-  fi
   if ! set_git_hooks_working_dir; then
     return 1
   fi

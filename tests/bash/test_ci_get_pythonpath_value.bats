@@ -1,7 +1,7 @@
 setup() {
   load '../../src/ci.sh'
 
-  export env_file='./.env'
+  env_file='./.env'
   cd "$BATS_TMPDIR" || exit 1
 }
 

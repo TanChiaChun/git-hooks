@@ -1,7 +1,7 @@
 setup() {
   load '../../src/ci.sh'
 
-  export test_file="$BATS_TMPDIR/test"
+  test_file="$BATS_TMPDIR/test"
   # shellcheck disable=SC2329
   python() {
     echo "$test_file"

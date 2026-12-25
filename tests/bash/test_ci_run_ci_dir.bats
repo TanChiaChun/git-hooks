@@ -1,7 +1,7 @@
 setup() {
   load '../../src/ci.sh'
 
-  export tmp_dir="$BATS_TMPDIR/tmpdir"
+  tmp_dir="$BATS_TMPDIR/tmpdir"
   mkdir "$tmp_dir"
   cd "$tmp_dir" || exit 1
 }

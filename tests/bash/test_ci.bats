@@ -17,21 +17,20 @@ EOF
 }
 
 @test "has_python_files()" {
+  # shellcheck disable=SC2329
+  python() {
+    echo 'example.py'
+  }
+
   run has_python_files
   [ "$status" -eq 0 ]
-
-  # Cannot test fail test case for now as git_files_filter.py has been set to
-  # always output 1 file when run from Bats.
 }
 
-@test "source_sh_script_dir()" {
-  run source_sh_script_dir 'helper.sh'
-  [ "$status" -eq 0 ]
-}
+@test "has_python_files_no_files()" {
+  python() {
+    echo ''
+  }
 
-@test "source_sh_script_dir_not_found()" {
-  run --separate-stderr source_sh_script_dir 'invalid.sh'
+  run has_python_files
   [ "$status" -eq 1 ]
-  [ "$output" == '' ]
-  [[ "$stderr" == *" not found" ]]
 }

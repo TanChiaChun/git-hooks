@@ -223,19 +223,19 @@ run_ci_files() {
       fi
       ;;
     'isort')
-      local config_path
+      local config_path pythonpath
       config_path="$(update_path 'config/.isort.cfg')"
-      if ! uv run \
-        isort --src-path "$(get_pythonpath_value)" --diff --check-only \
+      if ! pythonpath="$(get_pythonpath_value)" || ! uv run \
+        isort --src-path "$pythonpath" --diff --check-only \
         --settings-path "$config_path" "${files[@]}"; then
         is_error=1
       fi
       ;;
     'isort_write')
-      local config_path
+      local config_path pythonpath
       config_path="$(update_path 'config/.isort.cfg')"
-      if ! uv run \
-        isort --src-path "$(get_pythonpath_value)" \
+      if ! pythonpath="$(get_pythonpath_value)" || ! uv run \
+        isort --src-path "$pythonpath" \
         --settings-path "$config_path" "${files[@]}"; then
         is_error=1
       fi
@@ -278,24 +278,31 @@ run_ci_project() {
       local config_path
       config_path="$(update_path 'config/pytest.toml')"
       local -a coverage_args=()
+      local pythonpath
       if [[ "$choice" == 'pytest_coverage' ]]; then
-        coverage_args=(
-          --cov="$(get_pythonpath_value)"
-          --cov-report=term
-          --cov-report=html
-          --cov-branch
-        )
+        if pythonpath="$(get_pythonpath_value)"; then
+          coverage_args=(
+            --cov="$pythonpath"
+            --cov-report=term
+            --cov-report=html
+            --cov-branch
+          )
+        else
+          is_error=1
+        fi
       fi
-      local exit_code=0
-      env "$name_value" \
-        uv run \
-        pytest --config-file="$config_path" --rootdir=. \
-        "${coverage_args[@]}" || exit_code=$?
-      if ((exit_code == 5)); then
-        echo 'No tests were collected'
-        return
-      elif ((exit_code != 0)); then
-        is_error=1
+      if ((is_error == 0)); then
+        local exit_code=0
+        env "$name_value" \
+          uv run \
+          pytest --config-file="$config_path" --rootdir=. \
+          "${coverage_args[@]}" || exit_code=$?
+        if ((exit_code == 5)); then
+          echo 'No tests were collected'
+          return
+        elif ((exit_code != 0)); then
+          is_error=1
+        fi
       fi
       ;;
     'vue-tsc')

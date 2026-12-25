@@ -86,6 +86,15 @@ teardown() {
   [ "$status" -ne 0 ]
 }
 
+@test "isort_invalid_pythonpath()" {
+  get_pythonpath_value() {
+    return 1
+  }
+
+  run run_ci_files 'isort'
+  [ "$status" -ne 0 ]
+}
+
 @test "no_files()" {
   # shellcheck disable=SC2329
   python() {

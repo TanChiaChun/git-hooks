@@ -47,3 +47,15 @@ teardown() {
   [ "$status" -eq 0 ]
   [ "$is_exist_index_html" == 'true' ]
 }
+
+@test "coverage_invalid_pythonpath()" {
+  get_first_env_var() {
+    :
+  }
+  get_pythonpath_value() {
+    return 1
+  }
+
+  run run_ci_project 'pytest_coverage'
+  [ "$status" -ne 0 ]
+}

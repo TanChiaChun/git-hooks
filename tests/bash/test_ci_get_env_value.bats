@@ -1,5 +1,5 @@
 setup() {
-  load '../../src/helper.sh'
+  load '../../src/ci.sh'
 }
 
 @test "pass()" {

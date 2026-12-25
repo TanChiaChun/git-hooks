@@ -1,5 +1,5 @@
 setup() {
-  load '../../src/helper.sh'
+  load '../../src/ci.sh'
 
   env_file="$BATS_TMPDIR/.env"
   env_name='PYTHONPATH'

@@ -50,7 +50,7 @@ def test_filter_git_files(
     assert git_files_filter.filter_git_files(files, language_choice) == expected
 
 
-def test_git_files_filter(
+def test_get_git_files(
     monkeypatch: pytest.MonkeyPatch, files: list[Path], mocker: MockerFixture
 ) -> None:
     mock_completed_process = mocker.Mock(
@@ -74,7 +74,7 @@ def test_git_files_filter(
         (FileNotFoundError, FileNotFoundError, "git not found"),
     ],
 )
-def test_git_files_filter_except(
+def test_get_git_files_except(
     monkeypatch: pytest.MonkeyPatch,
     caplog: pytest.LogCaptureFixture,
     mocker: MockerFixture,

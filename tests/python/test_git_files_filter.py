@@ -67,9 +67,9 @@ def test_git_files_filter(
     ("exception", "expected_exception", "expected_message"),
     [
         (
-            subprocess.CalledProcessError(1, ["git", "ls-file"]),
+            subprocess.CalledProcessError(1, ["git", "ls-files"]),
             subprocess.CalledProcessError,
-            "Error running git ls-file",
+            "Error running git ls-files",
         ),
         (FileNotFoundError, FileNotFoundError, "git not found"),
     ],
@@ -172,7 +172,7 @@ class TestMain:
     ) -> None:
         monkeypatch.setattr(sys, "argv", ["", "BASH"])
         mock_get_git_files = mocker.Mock(
-            side_effect=subprocess.CalledProcessError(1, ["git", "ls-file"])
+            side_effect=subprocess.CalledProcessError(1, ["git", "ls-files"])
         )
         monkeypatch.setattr(
             git_files_filter, "get_git_files", mock_get_git_files

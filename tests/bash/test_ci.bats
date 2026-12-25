@@ -17,9 +17,20 @@ EOF
 }
 
 @test "has_python_files()" {
+  # shellcheck disable=SC2329
+  python() {
+    echo 'example.py'
+  }
+
   run has_python_files
   [ "$status" -eq 0 ]
+}
 
-  # Cannot test fail test case for now as git_files_filter.py has been set to
-  # always output 1 file when run from Bats.
+@test "has_python_files_no_files()" {
+  python() {
+    echo ''
+  }
+
+  run has_python_files
+  [ "$status" -eq 1 ]
 }

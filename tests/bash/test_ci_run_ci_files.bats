@@ -86,6 +86,17 @@ teardown() {
   [ "$status" -ne 0 ]
 }
 
+@test "no_files()" {
+  # shellcheck disable=SC2329
+  python() {
+    echo ''
+  }
+
+  run run_ci_files 'shellcheck'
+  [ "$status" -eq 0 ]
+  [ "$output" == 'shellcheck no files' ]
+}
+
 @test "git_files_filter_fail()" {
   python() {
     return 1

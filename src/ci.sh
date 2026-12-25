@@ -316,6 +316,7 @@ run_ci_project() {
       fi
       ;;
     'prettier')
+      local config_path
       config_path="$(update_path 'config/.prettierrc.json')"
       local paths=('./src')
       if [[ -d './tests/e2e' ]]; then
@@ -326,6 +327,7 @@ run_ci_project() {
       fi
       ;;
     'prettier_write')
+      local config_path
       config_path="$(update_path 'config/.prettierrc.json')"
       local paths=('./src')
       if [[ -d './tests/e2e' ]]; then

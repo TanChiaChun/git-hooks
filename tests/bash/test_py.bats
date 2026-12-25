@@ -13,7 +13,8 @@ setup() {
 
 @test "get_venv_bin_path_posix()" {
   cd "$BATS_TMPDIR"
-  mkdir -p '.venv/bin'
+  mkdir '.venv'
+  mkdir '.venv/bin'
   run get_venv_bin_path '.'
   rm -r './.venv'
   cd "$OLDPWD"
@@ -23,7 +24,8 @@ setup() {
 
 @test "get_venv_bin_path_windows()" {
   cd "$BATS_TMPDIR"
-  mkdir -p '.venv/Scripts'
+  mkdir '.venv'
+  mkdir '.venv/Scripts'
   run get_venv_bin_path '.'
   rm -r './.venv'
   cd "$OLDPWD"

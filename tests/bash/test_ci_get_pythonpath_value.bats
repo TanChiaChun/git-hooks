@@ -1,14 +1,12 @@
 setup() {
   load '../../src/ci.sh'
 
-  export env_file='./.env'
+  env_file='./.env'
   cd "$BATS_TMPDIR" || exit 1
 }
 
 teardown() {
-  if [[ -f "$env_file" ]]; then
-    rm "$env_file"
-  fi
+  rm -f "$env_file"
   cd "$OLDPWD" || exit 1
 }
 

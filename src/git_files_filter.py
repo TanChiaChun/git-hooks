@@ -94,7 +94,7 @@ def get_git_files() -> list[Path]:
             `git` not found.
 
         subprocess.CalledProcessError:
-            Error running `git ls-file`.
+            Error running `git ls-files`.
     """
     try:
         p = subprocess.run(
@@ -104,7 +104,7 @@ def get_git_files() -> list[Path]:
         logger.error("git not found")
         raise
     except subprocess.CalledProcessError:
-        logger.error("Error running git ls-file")
+        logger.error("Error running git ls-files")
         raise
 
     return [Path(file) for file in p.stdout.splitlines()]

@@ -39,6 +39,7 @@ has_python_files() {
   script_path="$(update_path 'src/git_files_filter.py')"
   local files_raw
   files_raw="$(python "$script_path" 'PYTHON_BOTH')"
+  local files
   mapfile -t files <<<"${files_raw//$'\r'/}"
 
   if [[ -z "${files[*]}" ]]; then
@@ -125,6 +126,7 @@ run_ci_files() {
     echo "$choice failed to get Git files" >&2
     return 1
   fi
+  local files
   mapfile -t files <<<"${files_raw//$'\r'/}"
   if [[ -z "${files[*]}" ]]; then
     echo "$choice no files"

@@ -8,6 +8,25 @@ echo_red_text() {
   echo -e "\e[${RED_CODE}m$text\e[${RESET_CODE}m"
 }
 
+get_env_value() {
+  local env_line="$1"
+
+  if [[ "$env_line" =~ .+'='.+ ]]; then
+    echo "${env_line#*=}"
+  else
+    echo 'Invalid env line' >&2
+    return 1
+  fi
+
+}
+
+get_first_env_var() {
+  local env_file="$1"
+  local env_name="$2"
+
+  grep --max-count=1 "^$env_name=" "$env_file"
+}
+
 get_pythonpath_value() {
   local env_line
   env_line="$(get_first_env_var './.env' 'PYTHONPATH')"
@@ -521,24 +540,6 @@ set_git_hooks_working_dir() {
   echo "Set git-hooks working directory to '$git_hooks_working_dir'"
 }
 
-source_sh_script_dir() {
-  local filename="$1"
-
-  local current_script_path
-  current_script_path="$(readlink -f "${BASH_SOURCE[0]}")"
-  local current_script_dir="${current_script_path%/*}"
-
-  local sh_path="$current_script_dir/$filename"
-
-  if [[ ! -f "$sh_path" ]]; then
-    echo "$sh_path not found" >&2
-    return 1
-  fi
-
-  # shellcheck source=/dev/null
-  source "$sh_path"
-}
-
 update_path() {
   local filepath="$1"
 
@@ -556,9 +557,6 @@ update_path() {
 }
 
 main() {
-  if ! source_sh_script_dir 'helper.sh'; then
-    return 1
-  fi
   if ! set_git_hooks_working_dir; then
     return 1
   fi

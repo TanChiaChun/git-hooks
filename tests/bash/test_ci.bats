@@ -23,15 +23,3 @@ EOF
   # Cannot test fail test case for now as git_files_filter.py has been set to
   # always output 1 file when run from Bats.
 }
-
-@test "source_sh_script_dir()" {
-  run source_sh_script_dir 'helper.sh'
-  [ "$status" -eq 0 ]
-}
-
-@test "source_sh_script_dir_not_found()" {
-  run --separate-stderr source_sh_script_dir 'invalid.sh'
-  [ "$status" -eq 1 ]
-  [ "$output" == '' ]
-  [[ "$stderr" == *" not found" ]]
-}

@@ -6,9 +6,7 @@ setup() {
 }
 
 teardown() {
-  if [[ -f "$env_file" ]]; then
-    rm "$env_file"
-  fi
+  rm -f "$env_file"
   cd "$OLDPWD" || exit 1
 }
 

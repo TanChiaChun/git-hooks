@@ -9,9 +9,7 @@ setup() {
 }
 
 teardown() {
-  if [[ -f "$test_file" ]]; then
-    rm "$test_file"
-  fi
+  rm -f "$test_file"
 }
 
 @test "shfmt_pass()" {

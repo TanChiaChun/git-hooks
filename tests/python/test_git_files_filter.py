@@ -126,6 +126,7 @@ class TestGetFileLanguage:
             (Path("file.py"), git_files_filter.Language.PYTHON),
             (Path("test_file.py"), git_files_filter.Language.PYTHON_TEST),
             (Path("testfile.py"), git_files_filter.Language.PYTHON),
+            (Path("file_test.py"), git_files_filter.Language.PYTHON_TEST),
             (Path("file.sh"), git_files_filter.Language.BASH),
         ],
     )

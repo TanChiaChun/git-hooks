@@ -53,3 +53,8 @@ teardown() {
   run run_ci_project 'vitest'
   [ "$status" -ne 0 ]
 }
+
+@test "vue_no_tests()" {
+  run run_ci_project 'vitest'
+  [ "$status" -eq 0 ]
+}

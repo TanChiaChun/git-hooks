@@ -1,11 +1,7 @@
 setup() {
   load '../../src/ci.sh'
 
-  cd "$BATS_TMPDIR" || exit 1
-}
-
-teardown() {
-  cd "$OLDPWD" || exit 1
+  cd "$BATS_TMPDIR" || return 1
 }
 
 @test "missing_venv()" {

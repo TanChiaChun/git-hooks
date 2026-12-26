@@ -4,12 +4,11 @@ setup() {
   tmp_dir="$BATS_TEST_DIRNAME/tmpdir"
   mkdir "$tmp_dir"
   cp "$BATS_TEST_DIRNAME/sample_vue/tsconfig.sample" "$tmp_dir/tsconfig.json"
-  cd "$tmp_dir" || exit 1
+  cd "$tmp_dir" || return 1
 }
 
 teardown() {
-  cd "$OLDPWD" || exit 1
-  rm -r "$tmp_dir"
+  cd "$OLDPWD" && rm -r "$tmp_dir"
 }
 
 @test "ts_pass()" {

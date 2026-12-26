@@ -4,8 +4,6 @@ ARG REPO_NAME=repo
 ARG CI_SCRIPT_PATH=./git-hooks/src/ci.sh
 ENV CI_SCRIPT_PATH=$CI_SCRIPT_PATH
 
-RUN ln --symbolic /usr/bin/python3 /usr/bin/python
-
 USER node
 
 ENV PATH="/home/node/$REPO_NAME/node_modules/.bin:$PATH"

@@ -10,10 +10,7 @@ $(echo_red_text '##################################################')
 EOF
   run handle_ci_fail 'unittest'
   [ "$status" -eq 1 ]
-  local OLD_IFS="$IFS"
-  IFS=$'\n'
-  [ "$output" == "${expected_output[*]}" ]
-  IFS="$OLD_IFS"
+  [ "$output" == "$(printf '%s\n' "${expected_output[@]}")" ]
 }
 
 @test "has_python_files()" {

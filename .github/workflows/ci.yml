@@ -20,6 +20,8 @@ on:
         required: true
         type: boolean
         default: true
+  schedule:
+    - cron: "30 0 * * 0"
 permissions:
   contents: read
 jobs:

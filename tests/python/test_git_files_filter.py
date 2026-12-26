@@ -20,7 +20,7 @@ def files_fixture() -> list[Path]:
         Path("src/bash.sh"),
         Path("src/git_files_filter.py"),
         Path("src/pre-commit"),
-        Path("tests/py_test/test_git_files_filter.py"),
+        Path("tests/python/test_git_files_filter.py"),
         Path("tests/bash/test_bash.bats"),
         Path("tests/bash/test_pre-commit.bats"),
     ]
@@ -37,7 +37,7 @@ def files_fixture() -> list[Path]:
             git_files_filter.LanguageChoice.PYTHON_BOTH,
             [
                 Path("src/git_files_filter.py"),
-                Path("tests/py_test/test_git_files_filter.py"),
+                Path("tests/python/test_git_files_filter.py"),
             ],
         ),
     ],

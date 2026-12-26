@@ -1,14 +1,20 @@
 setup() {
   load '../../src/ci.sh'
+
+  unset -v git_hooks_working_dir
+}
+
+@test "current_shell()" {
+  declare -g git_hooks_working_dir # To clear shellcheck SC2154
+
+  set_git_hooks_working_dir
+  [[ "$git_hooks_working_dir" == *'/git-hooks' ]]
 }
 
 @test "current_repo()" {
-  declare -g git_hooks_working_dir # To clear shellcheck SC2154
-
   run set_git_hooks_working_dir
   [ "$status" -eq 0 ]
   [[ "$output" == "Set git-hooks working directory to '"*"/git-hooks'" ]]
-  [[ "$git_hooks_working_dir" == *'/git-hooks' ]]
 }
 
 @test "submodule_repo()" {
@@ -19,7 +25,6 @@ setup() {
   cd "$OLDPWD"
   [ "$status" -eq 0 ]
   [[ "$output" == "Set git-hooks working directory to '"*"/git-hooks'" ]]
-  [[ "$git_hooks_working_dir" == *'/git-hooks' ]]
 }
 
 @test "fail()" {

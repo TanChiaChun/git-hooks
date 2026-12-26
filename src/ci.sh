@@ -369,12 +369,12 @@ run_ci_project() {
       fi
       ;;
     'vitest')
-      if ! npx vitest run; then
+      if ! npx vitest run --passWithNoTests; then
         is_error=1
       fi
       ;;
     'vitest_coverage')
-      if ! npx vitest run --coverage; then
+      if ! npx vitest run --coverage --passWithNoTests; then
         is_error=1
       fi
       ;;

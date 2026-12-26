@@ -70,9 +70,7 @@ def get_file_language(file: Path) -> Language | None:
             case ".bats":
                 file_language = Language.BASH_TEST
             case ".py":
-                if file.name.startswith("test") or file.parts[0].startswith(
-                    "test"
-                ):
+                if file.stem.startswith("test_") or file.stem.endswith("_test"):
                     file_language = Language.PYTHON_TEST
                 else:
                     file_language = Language.PYTHON

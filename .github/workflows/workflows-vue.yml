@@ -26,7 +26,7 @@ jobs:
           npm ls
 
       - name: Install Bash (macOS)
-        if: ${{ inputs.os == 'macos-latest' }}
+        if: ${{ runner.os == 'macOS' }}
         run: |
           brew update
           brew install bash

@@ -29,15 +29,15 @@ jobs:
           shfmt --version
 
       - name: Install ShellCheck (macOS)
-        if: ${{ inputs.os == 'macos-latest' }}
+        if: ${{ runner.os == 'macOS' }}
         run: |
           brew update
           brew install shellcheck
       - name: Install ShellCheck (Windows)
-        if: ${{ inputs.os == 'windows-latest' }}
+        if: ${{ runner.os == 'Windows' }}
         run: winget install --id koalaman.shellcheck --accept-source-agreements
       - name: Add Winget Links directory to GitHub Path (Windows)
-        if: ${{ inputs.os == 'windows-latest' }}
+        if: ${{ runner.os == 'Windows' }}
         run: >
           "$env:LOCALAPPDATA/Microsoft/WinGet/Links"
           | Out-File -FilePath $env:GITHUB_PATH -Append
@@ -59,10 +59,10 @@ jobs:
           npm ls
 
       - name: Add npm local bin directory to GitHub Path (non-Windows)
-        if: ${{ inputs.os != 'windows-latest' }}
+        if: ${{ runner.os != 'Windows' }}
         run: echo "$PWD/node_modules/.bin" >> $GITHUB_PATH
       - name: Add npm local bin directory to GitHub Path (Windows)
-        if: ${{ inputs.os == 'windows-latest' }}
+        if: ${{ runner.os == 'Windows' }}
         run: >
           "$PWD/node_modules/.bin"
           | Out-File -FilePath $env:GITHUB_PATH -Append
@@ -98,7 +98,7 @@ jobs:
           markdownlint-cli2 --version
 
       - name: Install Bash (macOS)
-        if: ${{ inputs.os == 'macos-latest' }}
+        if: ${{ runner.os == 'macOS' }}
         run: |
           brew install bash
       - name: Get Bash version

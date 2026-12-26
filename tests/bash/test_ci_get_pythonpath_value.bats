@@ -6,7 +6,7 @@ setup() {
 }
 
 teardown() {
-  rm -f "$env_file"
+  rm "$env_file"
 }
 
 @test "pass()" {

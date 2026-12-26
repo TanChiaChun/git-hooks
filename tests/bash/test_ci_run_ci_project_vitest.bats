@@ -26,12 +26,8 @@ teardown() {
 @test "ts_pass_coverage()" {
   cp "$BATS_TEST_DIRNAME/sample_vue/vitest_ts_test_pass.sample" 'main.test.ts'
   run run_ci_project 'vitest_coverage'
-  local is_exist_index_html='false'
-  if [[ -f './coverage/index.html' ]]; then
-    is_exist_index_html='true'
-  fi
   [ "$status" -eq 0 ]
-  [ "$is_exist_index_html" == 'true' ]
+  [ -f './coverage/index.html' ]
 }
 
 @test "vue_pass()" {

@@ -11,6 +11,7 @@ export default defineConfig([
   {
     rules: {
       '@typescript-eslint/explicit-function-return-type': 'error',
+      'no-duplicate-imports': ['error', { allowSeparateTypeImports: false }],
     },
   },
 ])

@@ -13,7 +13,6 @@ setup() {
   echo '' >'./test.ini'
   run update_path 'test.ini'
   rm './test.ini'
-  cd "$OLDPWD"
   [ "$status" -eq 0 ]
   [ "$output" == './test.ini' ]
 }

@@ -1,13 +1,12 @@
 setup() {
   load '../../src/ci.sh'
 
-  env_file='./.env'
-  cd "$BATS_TMPDIR" || exit 1
+  env_file="$BATS_TMPDIR/.env"
+  cd "$BATS_TMPDIR" || return 1
 }
 
 teardown() {
-  rm -f "$env_file"
-  cd "$OLDPWD" || exit 1
+  rm "$env_file"
 }
 
 @test "pass()" {

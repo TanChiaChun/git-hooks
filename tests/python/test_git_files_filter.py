@@ -56,11 +56,11 @@ def test_get_git_files(
     mock_completed_process = mocker.Mock(
         stdout="\n".join([str(file) for file in files]) + "\n"
     )
-    monkeypatch.setattr(
-        subprocess, "run", lambda *a, **k: mock_completed_process
-    )
+    mock_run = mocker.Mock(return_value=mock_completed_process)
+    monkeypatch.setattr(subprocess, "run", mock_run)
 
     assert git_files_filter.get_git_files() == files
+    assert mock_run.call_args.kwargs.get("check") is True
 
 
 @pytest.mark.parametrize(

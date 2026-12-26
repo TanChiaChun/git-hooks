@@ -46,7 +46,13 @@ def test_filter_git_files(
     files: list[Path],
     language_choice: git_files_filter.LanguageChoice,
     expected: list[Path],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    monkeypatch.setattr(
+        git_files_filter,
+        "is_bash_file",
+        lambda f: f == Path("src/pre-commit"),
+    )
     assert git_files_filter.filter_git_files(files, language_choice) == expected
 
 

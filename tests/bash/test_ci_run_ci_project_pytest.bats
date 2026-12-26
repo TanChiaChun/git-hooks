@@ -40,12 +40,8 @@ teardown() {
   cp "$BATS_TEST_DIRNAME/sample_python/pytest_pass.sample" \
     './src/test_sample.py'
   run run_ci_project 'pytest_coverage'
-  local is_exist_index_html='false'
-  if [[ -f './htmlcov/index.html' ]]; then
-    is_exist_index_html='true'
-  fi
   [ "$status" -eq 0 ]
-  [ "$is_exist_index_html" == 'true' ]
+  [ -f './htmlcov/index.html' ]
 }
 
 @test "coverage_invalid_pythonpath()" {

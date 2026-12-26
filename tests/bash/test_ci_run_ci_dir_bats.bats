@@ -20,10 +20,7 @@ bats tests directory not found
 EOF
   run run_ci_dir 'bats'
   [ "$status" -eq 0 ]
-  local OLD_IFS="$IFS"
-  IFS=$'\n'
-  [ "$output" == "${expected_output[*]}" ]
-  IFS="$OLD_IFS"
+  [ "$output" == "$(printf '%s\n' "${expected_output[@]}")" ]
 }
 
 @test "bats_pass()" {

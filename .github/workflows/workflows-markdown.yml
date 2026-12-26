@@ -33,13 +33,6 @@ jobs:
           npm install markdownlint-cli2
           markdownlint-cli2 --version
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.x"
-      - name: Get Python version
-        run: python --version
-
       - name: Install Bash (macOS)
         if: ${{ inputs.os == 'macos-latest' }}
         run: |

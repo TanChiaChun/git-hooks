@@ -339,22 +339,14 @@ run_ci_project() {
     'prettier')
       local config_path
       config_path="$(update_path 'config/.prettierrc.json')"
-      local paths=('./src')
-      if [[ -d './tests/e2e' ]]; then
-        paths+=('./tests/e2e')
-      fi
-      if ! npx prettier --check --config "$config_path" "${paths[@]}"; then
+      if ! npx prettier --check --config "$config_path" .; then
         is_error=1
       fi
       ;;
     'prettier_write')
       local config_path
       config_path="$(update_path 'config/.prettierrc.json')"
-      local paths=('./src')
-      if [[ -d './tests/e2e' ]]; then
-        paths+=('./tests/e2e')
-      fi
-      if ! npx prettier --config "$config_path" --write "${paths[@]}"; then
+      if ! npx prettier --config "$config_path" --write .; then
         is_error=1
       fi
       ;;

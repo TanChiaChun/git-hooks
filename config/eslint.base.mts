@@ -7,7 +7,7 @@ export default defineConfig([
   globalIgnores(['.venv', 'git-hooks/']),
 
   tseslint.configs.recommended,
-  perfectionist.configs['recommended-alphabetical'],
+  perfectionist.configs['recommended-natural'],
   {
     rules: {
       '@typescript-eslint/explicit-function-return-type': 'error',

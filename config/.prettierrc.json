@@ -1,7 +1,7 @@
 {
   "overrides": [
     {
-      "files": ["*.ts", "*.mts", "*.vue"],
+      "files": ["*.js", "*.mjs", "*.ts", "*.mts", "*.vue"],
       "options": {
         "semi": false,
         "singleQuote": true

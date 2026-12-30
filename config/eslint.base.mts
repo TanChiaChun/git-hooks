@@ -1,14 +1,20 @@
 import perfectionist from 'eslint-plugin-perfectionist'
-import { defineConfig, globalIgnores } from 'eslint/config'
+import { defineConfig, globalIgnores, includeIgnoreFile } from 'eslint/config'
+import globals from 'globals'
+import { fileURLToPath } from 'node:url'
 import tseslint from 'typescript-eslint'
 
+const gitignorePath = fileURLToPath(new URL('.gitignore', import.meta.url))
+
 export default defineConfig([
-  // ESLint ignores node_modules and .git by default.
-  globalIgnores(['.venv', 'git-hooks/']),
+  includeIgnoreFile(gitignorePath, { gitignoreResolution: true }),
+  globalIgnores(['git-hooks/']),
 
   tseslint.configs.recommended,
   perfectionist.configs['recommended-natural'],
+
   {
+    languageOptions: { globals: { ...globals.node } },
     rules: {
       '@typescript-eslint/explicit-function-return-type': 'error',
       'no-duplicate-imports': ['error', { allowSeparateTypeImports: false }],

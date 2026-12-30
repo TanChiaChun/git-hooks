@@ -123,7 +123,7 @@ run_ci_files() {
     'shellcheck')
       local language='BASH_BOTH'
       ;;
-    'black' | 'black_write' | 'mypy' | 'isort' | 'isort_write')
+    'mypy' | 'isort' | 'isort_write')
       local language='PYTHON_BOTH'
       ;;
     'pylint')
@@ -187,22 +187,6 @@ run_ci_files() {
       ;;
     'shellcheck')
       if ! shellcheck --shell=bash "${files[@]}"; then
-        is_error=1
-      fi
-      ;;
-    'black')
-      local config_path
-      config_path="$(update_path 'config/pyproject.toml')"
-      if ! uv run \
-        black --check --diff --config "$config_path" "${files[@]}"; then
-        is_error=1
-      fi
-      ;;
-    'black_write')
-      local config_path
-      config_path="$(update_path 'config/pyproject.toml')"
-      if ! uv run \
-        black --config "$config_path" "${files[@]}"; then
         is_error=1
       fi
       ;;
@@ -277,6 +261,22 @@ run_ci_project() {
 
   local is_error=0
   case "$choice" in
+    'black')
+      local config_path
+      config_path="$(update_path 'config/pyproject.toml')"
+      if ! uv run \
+        black --check --diff --config "$config_path" .; then
+        is_error=1
+      fi
+      ;;
+    'black_write')
+      local config_path
+      config_path="$(update_path 'config/pyproject.toml')"
+      if ! uv run \
+        black --config "$config_path" .; then
+        is_error=1
+      fi
+      ;;
     'ruff_lint')
       local config_path
       config_path="$(update_path 'config/pyproject.toml')"
@@ -432,11 +432,11 @@ run_ci_python() {
 }
 
 run_ci_python_black() {
-  run_ci_files 'black'
+  run_ci_project 'black'
 }
 
 run_ci_python_black_write() {
-  run_ci_files 'black_write'
+  run_ci_project 'black_write'
 }
 
 run_ci_python_isort() {

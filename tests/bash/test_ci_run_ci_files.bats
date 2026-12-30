@@ -36,18 +36,6 @@ teardown() {
   [ "$status" -ne 0 ]
 }
 
-@test "black_pass()" {
-  cp "$BATS_TEST_DIRNAME/sample_python/black_pass.sample" "$test_file"
-  run run_ci_files 'black'
-  [ "$status" -eq 0 ]
-}
-
-@test "black_fail()" {
-  cp "$BATS_TEST_DIRNAME/sample_python/black_fail.sample" "$test_file"
-  run run_ci_files 'black'
-  [ "$status" -ne 0 ]
-}
-
 @test "pylint_pass()" {
   cp "$BATS_TEST_DIRNAME/sample_python/pylint_pass.sample" "$test_file"
   run run_ci_files 'pylint'
@@ -109,10 +97,10 @@ teardown() {
     return 1
   }
 
-  run --separate-stderr run_ci_files 'black'
+  run --separate-stderr run_ci_files 'pylint'
   [ "$status" -eq 1 ]
   [ "$output" == '' ]
-  [ "$stderr" == 'black failed to get Git files' ]
+  [ "$stderr" == 'pylint failed to get Git files' ]
 }
 
 @test "invalid_choice()" {

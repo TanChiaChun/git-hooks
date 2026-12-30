@@ -1,5 +1,11 @@
 [tool.black]
 line-length = 80
+no-cache = true
+extend-exclude = '''
+(
+  ^/git-hooks/
+)
+'''
 
 [tool.ruff]
 extend = "../pyproject.toml"

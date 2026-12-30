@@ -1,7 +1,7 @@
 import js from "@eslint/js";
 import { defineConfig } from "eslint/config";
 
-import baseConfig from "../../../config/eslint.base.mts";
+import baseConfig from "./eslint.base.mts";
 
 export default defineConfig([
   baseConfig,

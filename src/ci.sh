@@ -196,7 +196,7 @@ run_ci_files() {
       local config_path
       config_path="$(update_path 'config/pylintrc.toml')"
       for file in "${files[@]}"; do
-        if ! env "$name_value" \
+        if ! env "$name_value" PYLINTHOME='.cache/pylint' \
           uv run \
           pylint --rcfile "$config_path" "$file"; then
           is_error=1
@@ -209,7 +209,7 @@ run_ci_files() {
       local config_path
       config_path="$(update_path 'config/pylintrc_test.toml')"
       for file in "${files[@]}"; do
-        if ! env "$name_value" \
+        if ! env "$name_value" PYLINTHOME='.cache/pylint' \
           uv run \
           pylint --rcfile "$config_path" "$file"; then
           is_error=1

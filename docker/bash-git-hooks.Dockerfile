@@ -25,7 +25,11 @@ RUN npm install \
 COPY --chown=node pyproject.toml /home/node/git-hooks/
 RUN uv sync --no-cache
 
-COPY --chown=node --exclude=package.json . /home/node/git-hooks/
+COPY --chown=node \
+  --exclude=package*.json \
+  --exclude=pyproject.toml \
+  --exclude=uv.lock \
+  . /home/node/git-hooks/
 
 SHELL ["/bin/bash", "-o", "errexit", "-o", "pipefail", "-c"]
 CMD source './src/ci.sh' && run_ci_bash

@@ -13,7 +13,8 @@ COPY --chown=python pyproject.toml uv.lock /home/python/$REPO_NAME/
 WORKDIR /home/python/$REPO_NAME/
 RUN uv sync --no-cache
 
-COPY --chown=python . /home/python/$REPO_NAME/
+COPY --chown=python --exclude=pyproject.toml --exclude=uv.lock \
+  . /home/python/$REPO_NAME/
 
 SHELL ["/bin/bash", "-o", "errexit", "-o", "pipefail", "-c"]
 CMD source "$CI_SCRIPT_PATH" && run_ci_python

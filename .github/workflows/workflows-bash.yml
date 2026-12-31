@@ -58,17 +58,9 @@ jobs:
           npm install
           npm ls
 
-      - name: Add npm local bin directory to GitHub Path (non-Windows)
-        if: ${{ runner.os != 'Windows' }}
-        run: echo "$PWD/node_modules/.bin" >> $GITHUB_PATH
-      - name: Add npm local bin directory to GitHub Path (Windows)
-        if: ${{ runner.os == 'Windows' }}
-        run: >
-          "$PWD/node_modules/.bin"
-          | Out-File -FilePath $env:GITHUB_PATH -Append
       - name: Install Bats
         run: |
-          npm install bats
+          npm install --global bats
           bats --version
 
       - name: Set up Python
@@ -94,7 +86,7 @@ jobs:
       - name: Install markdownlint-cli2
         if: ${{ !inputs.submodules }}
         run: |
-          npm install markdownlint-cli2
+          npm install --global markdownlint-cli2
           markdownlint-cli2 --version
 
       - name: Install Bash (macOS)

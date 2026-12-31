@@ -18,19 +18,10 @@ jobs:
         with:
           submodules: ${{ inputs.submodules }}
 
-      - name: Add npm local bin directory to GitHub Path (non-Windows)
-        if: ${{ runner.os != 'Windows' }}
-        run: echo "$PWD/node_modules/.bin" >> $GITHUB_PATH
-      - name: Add npm local bin directory to GitHub Path (Windows)
-        if: ${{ runner.os == 'Windows' }}
-        run: >
-          "$PWD/node_modules/.bin"
-          | Out-File -FilePath $env:GITHUB_PATH -Append
       - name: Install markdownlint-cli2
         shell: bash
         run: |
-          rm -f package.json
-          npm install markdownlint-cli2
+          npm install --global markdownlint-cli2
           markdownlint-cli2 --version
 
       - name: Install Bash (macOS)

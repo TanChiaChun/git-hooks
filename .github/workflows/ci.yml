@@ -30,7 +30,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-    uses: $/.github/workflows/workflows-python.yml
+    uses: $/.github/workflows/workflow-python.yml
     with:
       os: ${{ matrix.os }}
       submodules: false
@@ -39,7 +39,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-    uses: $/.github/workflows/workflows-bash.yml
+    uses: $/.github/workflows/workflow-bash.yml
     with:
       os: ${{ matrix.os }}
       submodules: false
@@ -48,7 +48,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-    uses: $/.github/workflows/workflows-markdown.yml
+    uses: $/.github/workflows/workflow-markdown.yml
     with:
       os: ${{ matrix.os }}
       submodules: false

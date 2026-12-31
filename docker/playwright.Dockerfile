@@ -7,6 +7,6 @@ RUN npm ci \
 
 RUN npx playwright install --with-deps
 
-COPY . /home/node/repo/
+COPY --exclude=package*.json . /home/node/repo/
 
 CMD ["npx", "playwright", "test"]

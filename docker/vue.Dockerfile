@@ -7,7 +7,7 @@ WORKDIR /home/node/repo/
 RUN npm ci \
   && npm cache clean --force
 
-COPY --chown=node . /home/node/repo/
+COPY --chown=node --exclude=package*.json . /home/node/repo/
 RUN npm run postinstall --if-present
 
 SHELL ["/bin/bash", "-o", "errexit", "-o", "pipefail", "-c"]

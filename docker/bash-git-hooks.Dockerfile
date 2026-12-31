@@ -15,11 +15,12 @@ USER node
 
 COPY --from=astral/uv /uv /bin/
 
-ENV PATH="/home/node/git-hooks/node_modules/.bin:$PATH"
+ENV NPM_CONFIG_PREFIX=/home/node/.npm-global
+ENV PATH="$NPM_CONFIG_PREFIX/bin:$PATH"
 COPY --chown=node package.json /home/node/git-hooks/
 WORKDIR /home/node/git-hooks/
-RUN npm install \
-  && npm install markdownlint-cli2 \
+RUN npm install --global markdownlint-cli2 \
+  && npm install \
   && npm cache clean --force
 
 COPY --chown=node pyproject.toml /home/node/git-hooks/

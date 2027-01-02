@@ -16,6 +16,7 @@ jobs:
       - name: Check out repository code
         uses: actions/checkout@v7
         with:
+          persist-credentials: false
           submodules: ${{ inputs.submodules }}
 
       - name: Install markdownlint-cli2

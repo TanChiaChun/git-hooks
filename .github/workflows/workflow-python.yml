@@ -23,14 +23,10 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version-file: "pyproject.toml"
-      - name: Get Python version
-        run: python --version
       - name: Set up uv
         uses: astral-sh/setup-uv@v7
         with:
           enable-cache: ${{ inputs.submodules && true || false }}
-      - name: Get uv version
-        run: uv self version
       - name: Install Python dependencies
         run: |
           uv sync
